@@ -1,0 +1,69 @@
+---
+title: "Loading and cleaning data"
+author: "LMY"
+date: "`r Sys.Date()`"
+output: 
+  html_document:
+    theme: yeti #  (Font and colours - available: default, bootstrap, cerulean, cosmo, darkly, flatly, journal, lumen, paper, readable, sandstone, simplex, spacelab, united, and yeti)
+    highlight: default # (available: default, tango, pygments, kate, monochrome, espresso, zenburn, haddock, breezedark,                          and textmate)
+    code_download: true # show/hide code download button
+    code_folding: show # option to show/hide code chunks
+    toc: true # show/hide Table Of Contents
+    toc_float: true # show ToC all the time or only at top
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library("here")
+library("dplyr")
+```
+
+## Data cleaning steps
+
+Loaded the data into R and checked it loaded correctly. Line 25 will not work for your group as it is references a specific folder in our repository
+
+```{r}
+Data<- read.csv(here("Group Data Con R .csv"))
+
+
+names(Data)
+summary(Data)
+
+Data$Physical.Health.Issue[Data$Physical.Health.Issue=="Yes- sometimes"] <-"Yes"
+Data$Physical.Health.Issue[Data$Physical.Health.Issue=="Yes - sometimes"] <-"Yes"
+Data$Physical.Health.Issue[Data$Physical.Health.Issue=="Yes- sometimes"] <-"Yes"
+Data$Physical.Health.Issue[Data$Physical.Health.Issue=="Yes- often"] <-"Yes"
+Data$Physical.Health.Issue[Data$Physical.Health.Issue=="Yes - often"] <-"Yes"
+
+Data$Name..ID<-as.factor(Data$Name..ID)
+Data$Gender<-as.factor(Data$Gender)
+Data$Physical.Health.Issue<-as.factor(Data$Physical.Health.Issue)
+Data$Mental.Health.Issue<-as.factor(Data$Mental.Health.Issue)
+Data$Believe.condition.will.worsen<-as.factor(Data$Believe.condition.will.worsen)
+
+Data$Region<-"Z"
+Data$Region<-as.factor(Data$Region)
+
+DataA<-read.csv(here("SouthEast.csv"))
+Final<-bind_rows(Data, DataA)
+
+names(Final)
+summary(Final)
+
+Final$Name..ID<-as.factor(Final$Name..ID)
+Final$Gender<-as.factor(Final$Gender)
+Final$Physical.Health.Issue<-as.factor(Final$Physical.Health.Issue)
+Final$Mental.Health.Issue<-as.factor(Final$Mental.Health.Issue)
+Final$Believe.condition.will.worsen<-as.factor(Final$Believe.condition.will.worsen)
+
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
