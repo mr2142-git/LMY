@@ -1,30 +1,50 @@
 ---
 title: "LMY Documentation"
-author: "Lauren Martin"
+author: "LMY"
 date: "`r Sys.Date()`"
-output: html_document
+output: 
+  html_document:
+    theme: yeti 
+    highlight: default 
+    code_download: true 
+    code_folding: show
+    toc: true 
+    toc_float: true
 ---
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
-```
+# NOTE
 
-## R Markdown
+Please review these three data files (ignore other file versions):
+LMY Documentation.Rmd 
+LMY loading and cleaning V2.Rmd
+LMY analysis.Rmd
 
-This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
 
-When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+# Methods
 
-```{r cars}
-summary(cars)
-```
+We created our shared git repository (LMY) and three separate R markdown files (LMY Documentation, LYM analysis and LMY loading and cleaning). These will be used for recording our methodology and steps taken, providing our summary and statistical analysis and for data processing respectively. 'LYM analysis' subsequently had to be renamed to 'LMY analysis'. 
 
-## Including Plots
+We manually recorded the verbal data into the file 'Group Data Con R .csv' using the Shiny app. We loaded this into R and used gitignore to ensure it was hidden and not added into the git repository. The group data file ('Group Data Con R . csv') that we used in our project will therefore not be available for review due to data confidentiality. 
 
-You can also embed plots, for example:
+## Data processing
 
-```{r pressure, echo=FALSE}
-plot(pressure)
-```
+We loaded the team data dn checked it loaded properly. We went through the team data and made sure that each variable's contents were consistent. We turned all the numerical variables into factors. We added in Region as a new column and populated it with 'Z'. 
 
-Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+We received the other data files at 11:30 and saved the xlxs files as csv. One file was in RDS format which we left as it was. All files were added to R and then added into the gitignore to ensure it was not uploaded to the repository.
+
+Due to time constraints, we decided to only include the SouthEast dataset. We edited this outside of R to make it consistent with our team data, as multiple changes were required and an hour was not long enough to complete all of the data processing and the analysis tasks. We used the bind_rows function to combine the SouthEast dataset and team dataset. The SouthEast dataset had two additional columns (Smoker and SES5).
+
+There were some difficulties with the push/pull process and LMY loading and cleaning had to be renamed to v2 and reloaded, in order for my gitignore changes to then be pulled, and for LMY loading and cleaning to be pushed. LMY was then pulled by a different member of the team to work on statistical analysis. 
+
+## Statistical analysis
+
+We carried out a binomial regression. We named an object 'model 1' and used the glm function (family=binomial). This was to assess
+whether individuals with on-going health issues believe their
+condition will get worse while waiting for treatment. We took ongoing health issues to mean physical and mental health. We realised that some of our data cleaning hadn't worked for the final dataset so had to go back and correct this (we should have made the merged before cleaning). We had also failed to clean the physical health column so our binomial regression didn't initially work. We tried to clean but were running out of time and kept getting errors. 
+
+# Conclusion 
+
+We understand this is an impossible task to complete with the timeframe but we still managed to push and pull, do some data cleaning, use gitignore, and write functional code for a regression (glm). Unfortunately we were not able to progress beyond this and it may not be able to be run due to lack of access to datasets. 
+
+
+
